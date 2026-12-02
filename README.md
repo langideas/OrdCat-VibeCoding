@@ -28,10 +28,10 @@ This repo records how it was made. Lang (the author) built OrdCat by talking to 
 | | |
 |---|---|
 | Time span | 2026-11-13 → 2026-12-01 (19 days) |
-| Days with entries in the record | 7 |
-| Messages | 142 (Lang 54, Hark 88) |
-| Public repo commits | 17 |
-| Screenshots and videos in the record | 9 screenshots + 2 demo videos |
+| Days with entries in the record | 9 |
+| Messages | 251 (Lang 84, Hark 167) |
+| Public repo commits | 33 |
+| Screenshots and videos in the record | 15 screenshots + 2 demo videos |
 
 The code was written by the AI agent; the decisions, testing and taste came from Lang.
 
@@ -41,7 +41,7 @@ The code was written by the AI agent; the decisions, testing and taste came from
 2. Open a day: messages are in time order, 🧑 Lang and 🐈‍⬛ Hark, with the screenshots Lang sent shown inside the messages, followed by that day's commits.
 3. Want it all at once? [record/en/VibeCoding.md](record/en/VibeCoding.md) puts every day in one file.
 
-English translation of the original Chinese conversation. Emails, real names, local paths and keys were replaced with placeholders such as `[email]` and `[redacted]`.
+English translation of the original Chinese conversation. Emails, real names, local paths and keys were replaced with placeholders such as `[email]` and `[redacted]`. A `[…]` inside a message marks sentences about the full version that were cut.
 
 ## The full version
 

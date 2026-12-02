@@ -2,25 +2,27 @@
 
 How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conversation, the screenshots and the public repo commits. The record runs from 2026-11-13 to 2026-12-01.
 
-- Days with activity: 7
-- Messages: 142 (Lang 54, Hark 88)
-- Screenshots and videos: 9, shown inside the messages they belong to (files live in [`../zh/assets`](../zh/assets))
-- Public repo commits: 17
+- Days with activity: 9
+- Messages: 251 (Lang 84, Hark 167)
+- Screenshots and videos: 15, shown inside the messages they belong to (files live in [`../zh/assets`](../zh/assets))
+- Public repo commits: 33
 
-> This is the public record: it keeps the general OrdCat build and the Lite version (bring your own model API) only. Development of the full commercial version is kept private. Private details (emails, real names, local paths, keys) are replaced with placeholders such as `[email]` and `[redacted]`.
+> This is the public record: it keeps the general OrdCat build and the Lite version (bring your own model API) only. Development of the full commercial version is kept private. Private details (emails, real names, local paths, keys) are replaced with placeholders such as `[email]` and `[redacted]`. A `[…]` inside a message marks sentences about the full version that were cut.
 > English translation of the original Chinese conversation in [`../zh`](../zh/README.md). Code, commands and file names are unchanged.
 
 ## Days
 
 | Date | Messages | Commits | First request of the day |
 |---|---|---|---|
-| [2026-11-13](timeline/2026-11-13.md) | 55 | 14 | Using this video and what I just gave you as a… |
-| [2026-11-15](timeline/2026-11-15.md) | 7 | 2 | New feature: in the full chat list window of… |
-| [2026-11-16](timeline/2026-11-16.md) | 42 | 0 | What does this popup that appears on every… |
-| [2026-11-17](timeline/2026-11-17.md) | 7 | 0 | The fonts are blurry and the layout is a mess… |
-| [2026-11-20](timeline/2026-11-20.md) | 29 | 0 | Change this black cat icon on the homepage to… |
-| [2026-11-30](timeline/2026-11-30.md) | 1 | 0 | Let's set the model stuff aside for now and… |
-| [2026-12-01](timeline/2026-12-01.md) | 1 | 1 |  |
+| [2026-11-13](timeline/2026-11-13.md) | 66 | 12 | OrdCat 🐈‍⬛ — a low-power AI companion that… |
+| [2026-11-15](timeline/2026-11-15.md) | 6 | 1 | New feature: in the full chat list window of… |
+| [2026-11-16](timeline/2026-11-16.md) | 50 | 8 | What does this popup that appears on every… |
+| [2026-11-17](timeline/2026-11-17.md) | 14 | 2 | The fonts are blurry and the layout is a mess… |
+| [2026-11-20](timeline/2026-11-20.md) | 94 | 5 | Can the website's home page have a video? […] |
+| [2026-11-23](timeline/2026-11-23.md) | 11 | 4 | Screenshot 1: also add a hint after content is… |
+| [2026-11-24](timeline/2026-11-24.md) | 1 | 0 |  |
+| [2026-11-30](timeline/2026-11-30.md) | 7 | 0 | Let's set the model stuff aside for now and… |
+| [2026-12-01](timeline/2026-12-01.md) | 2 | 1 |  |
 
 ## More
 
@@ -32,9 +34,46 @@ How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conver
 
 ## 2026-11-13 (Fri)
 
-> 55 messages (Lang 17) · public repo commits 14
+> 66 messages (Lang 19) · public repo commits 12
 
 ### Conversation
+
+#### 11:33 🧑 Lang
+
+OrdCat 🐈‍⬛ — a low-power AI companion that curls up in the Dynamic Island and the corner of your desktop
+Slogan: A cozy cat in your island & desktop. Less burden, low power, always with you.
+
+(A little black cat curled up in the Dynamic Island and the corner of your desktop: low power, no burden, quietly with you every day.)
+
+1. Why we're building it: AI should stop pushing productivity and get back to keeping you company
+Most AI tools on the market create new anxiety: they push you to be more productive, take over your mouse, or record your screen at 60fps in the background all day until the device runs hot. OrdCat goes the other way. It isn't a power-hungry "compute monster" that adds to your load. It's a little black cat that sits quietly in your phone's Dynamic Island and the corner of your computer screen, with almost no footprint (0% CPU, memory $\le 40\text{ MB}$). It understands what's on your screen and hears what you hear, and when you need comfort, are watching something alone or get stuck on a small problem, it keeps you company with a gentle word and just the right hint.
+
+2. Core experience and highlights
+① Two forms that live alongside you: "zero-interruption" interaction in the Dynamic Island and the desktop corner
+* Mobile · three Dynamic Island states:
+    * Resting: normally shrinks to a pair of black-cat pupils and a softly breathing dot at the edge of the island. No animation refreshes, never blocking your full-screen view.
+    * Listening: press the side button or tap the island and it smoothly expands into a voice waveform.
+    * Light bubble: answers drop down as a non-intrusive card (height $\le 15\%$ of the screen) with soothing streamed speech, and it retracts after 4 seconds without input, so it never breaks your immersion.
+* Desktop · floating black-cat pill (Mini-Cat Pill HUD):
+    * Becomes a floating black-cat pill in the bottom-right corner, or a companion window docked to the edge (native non-activating: it floats on top but never steals input focus from your window).
+② Sees what you see, hears what you hear: low-power, full-duplex company
+* Smart low-frequency watching: when you binge a show, watch a long science video or listen to a podcast alone, turn on single-window watch mode. It samples 1–2 fps with frame-hash diffing (nothing is sent when the picture is still) plus separate system-audio capture, so it follows both the picture and the dialogue and can chime in any time.
+* Interrupt it like a real person ($\le 150\text{ ms}$ barge-in): an ultra-light on-device Silero-VAD and hardware echo cancellation (AEC) mean that while the AI is speaking, you can just start talking and it cuts off within $150\text{ ms}$ and goes back to listening, as natural as watching and chatting with a real friend.
+* Gentle relief and care: it tracks screen time on the device at very low cost. When you've been sitting late into the night or keep running into the same error, the little black cat quietly reminds you to drink some water and take a deep breath. It never pushes cold, anxiety-inducing reports.
+③ Real privacy and freedom of model choice (BYOM)
+* Single-window lock and hard cut-off: in watch mode it locks onto a single window ID, so when you switch to WeChat or open a file, the model sees nothing. When it hits a password field or a sensitive app, the capture count is strictly 0 at the lowest level, and temporary audio and video data are wiped from memory right after use (overwritten with 0x00), never written to disk.
+* You control the model (Bring Your Own Model): the app is fully decoupled from the compute behind it. Hot-swap OpenAI, Gemini, Claude or local offline Ollama / MLX models (with a text-only model it automatically falls back to millisecond on-device NPU OCR for images), with no lock-in to any single vendor.
+[…]
+4. Core value at a glance
+Dimension	Typical productivity AI tool	OrdCat companion
+Philosophy	Push productivity, nag you to work, take over control	Low power, no burden, comfort and everyday company
+Power use	Constant high-frequency screen recording, loud fans, fast battery drain	0.0% CPU when idle, memory $\le 40\text{ MB}$
+Interruption	Large full-screen popups that block your view and break your focus	A drop-down bubble from the phone's Dynamic Island + a desktop-corner pill that never steals focus
+[…]
+
+#### 11:33 🐈‍⬛ Hark
+
+I love how the little black cat is positioned, and the "anti-productivity-grind" angle really stands out. I've saved the plan in the project. What would you like next: a product landing page, or should I first go through the iOS Dynamic Island and screen recording ideas one by one and check whether they're technically possible?
 
 #### 11:34 🧑 Lang
 
@@ -81,6 +120,22 @@ Got it. The little black cat will now peek out from the right edge of the screen
 
 Done: the little black cat now peeks out from the right edge of the screen with its head tilted and a paw hooked over the edge. Its eyes follow the mouse, its ears perk up when you select the error, and the bubble pops out on its left. Anything else you'd like to tweak?
 
+#### 12:15 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v3.mp4` (not included in this repo)
+
+#### 13:52 🐈‍⬛ Hark
+
+OK. I'll lay out PRD v4.0 as a PDF in the video's visual language (cream background, little black cat, amber accents), with key frames from the video, and update the desktop version to the cat peeking from the right edge. I'll also add a section calibrating what's actually feasible on iOS. Laying it out now.
+
+#### 13:55 🐈‍⬛ Hark
+
+PRD v4.0 is ready: 8 pages in the same visual style as the video, with the state machine drawn as a diagram. The last page has a heads-up: iOS doesn't let apps take over the side button or keep reading other apps' screens, so "watch together" on the phone has to move to the desktop. Shall I write the code skeleton for the Phase 1 state machine next?
+
+#### 13:55 🐈‍⬛ Hark
+
+📎 `OrdCat_PRD_v4.0.pdf` (not included in this repo)
+
 #### 13:56 🧑 Lang
 
 Can you build this app straight from this PRD, as something I can install and use right away on my computer?
@@ -88,10 +143,6 @@ Can you build this app straight from this PRD, as something I can install and us
 #### 13:57 🐈‍⬛ Hark
 
 Yes! I'll write the Mac version in native Swift (that's the only way to keep memory under 40MB), and GitHub's Mac servers will build it into an installable app automatically. The first version will cover: the cat peeking from the right edge, eyes following the mouse, ears perking up with a bubble when you copy text, chat with a model of your choice, reading replies aloud, and reminders when you've been sitting too long. I don't have permission to create a repo for you. Could you create an empty repo called OrdCat at github.com/new? Let me know when it's ready.
-
-#### 14:00 🧑 Lang
-
-No need to create a new one. I've just renamed an old project in my GitHub account to OrdCat. Delete everything in it and replace it with OrdCat
 
 #### 14:01 🐈‍⬛ Hark
 
@@ -148,6 +199,99 @@ I can see the cat is already up and running on your screen 🐾 I'll do all 6 to
 
 All 6 are done and v0.1.4 is out. Right-click the cat to open Settings and turn on voice chat on the "Cat" page; the default hotkey is ⌃Control+⌥Option+Space. Click "Allow Accessibility" and you'll get a hint whenever you select text. Note that Groq's gpt-oss can't see images, so to send pictures you'll need a model with vision. Tell me if anything feels clunky.
 
+#### 14:42 🐈‍⬛ Hark
+
+https://github.com/langideas/OrdCat/releases/tag/v0.1.4
+
+#### 14:43 🧑 Lang
+
+One more core feature: it needs to be able to read everything on my desktop, so when I ask it something it can answer and solve the problem directly from that content (with an on/off switch in settings + a hotkey).
+The key is to get the following core technical framework of the product done:
+Long context window and tolerance for dynamic frame dropping (context window & token efficiency)
+ Full awareness (especially continuous companionship, watching together or ongoing desktop observation) means high-frequency multimodal input. Whether the model supports a context of hundreds of thousands or even millions of tokens, and whether it compresses visual tokens efficiently, decides whether the assistant can "remember which page you opened on your desktop 10 minutes ago".
+ Spatial understanding (grounding / spatial reasoning)
+ Advanced multimodal models can locate coordinates (bounding box / pointing). From a screenshot they can pinpoint the exact on-screen position of buttons, error squiggles and input fields, and use that to guide mouse input or highlight the spot.
+
+ "Local Context Hub / Personal Memory Fabric"
+
+On-device engineering doesn't just solve the context-length problem; it's the best way to break the physical limit of a model's context window, keep token bills under control and protect privacy.
+What you described, "manage all the user's data locally, let the model call it on demand, and even swap the underlying model (BYOM) while seamlessly keeping the history", is exactly what AI system architecture calls a "Local Context Hub / Personal Memory Fabric".
+Large models aren't good at, and shouldn't be responsible for, long-term storage of all your data. Given what OrdCat is, here is how on-device engineering rebuilds the whole context pipeline from the ground up:
+I. Why not just rely on an "ever bigger model context"?
+Many developers assume that "as long as the model supports a 2-million or even 10-million-token context, there's no need for on-device data management". That's a big mistake:
+[…]
+2. Needle in a haystack (lost in the middle): the longer the context, the more the model's attention gets diluted. Dump 500,000 characters of history on a model and its hit rate on what's right in front of you ("this line of code / this view") drops sharply.
+3. Model lock-in: if your context lives in one cloud assistant's history (say, a ChatGPT web session), the moment you want to switch to Claude, DeepSeek or an offline local Ollama, all of that memory is gone.
+II. How on-device engineering makes it "available any time, with any model"
+Tools like OrdCat build an external semantic storage layer (External Working Memory) on the device, independent of any particular model. The core idea: "the model is just temporary compute; the on-device data bus is the permanent state".
+ [Full desktop awareness / selection / screenshots / audio]
+                 │
+                 ▼
+ ┌─────────────────────────────────────────────────────────┐
+ │ 1. On-device intake and structured preprocessing        │
+ │  - Read the AXUIElement tree directly / NPU OCR fallback │
+ │  - Local regex masking (credentials wiped with 0x00)    │
+ │  - Noise filtering (strip the static Dock / menu bar)   │
+ └─────────────────────────┬───────────────────────────────┘
+                           │
+                           ▼
+ ┌─────────────────────────────────────────────────────────┐
+ │ 2. Local Tiered Memory Engine                           │
+ │  - Hot cache (ring buffer): last 10 interactions as-is  │
+ │  - Vector snapshots (local LanceDB / sqlite-vec + NPU)  │
+ │  - Structured timeline (SQLite WAL): app/time/PID/select│
+ └─────────────────────────┬───────────────────────────────┘
+                           │
+                           ├─ User asks something new / hotkey
+                           ▼
+ ┌─────────────────────────────────────────────────────────┐
+ │ 3. Dynamic Context Assembler                            │
+ │  - Semantic search + structure rebuilt                  │
+ │  - Trimmed to a dense prompt of only 2K–4K tokens       │
+ └─────────────────────────┬───────────────────────────────┘
+                           │
+                           ▼
+ ┌─────────────────────────────────────────────────────────┐
+ │ 4. BYOM gateway (Model-Agnostic Dispatcher)             │
+ │     ┌───────────────┬───────────────┬────────────────┐  │
+ │     ▼               ▼               ▼                ▼  │
+ │  [OpenAI]       [Gemini]        [Claude]     [local Ollama]
+ └─────────────────────────────────────────────────────────┘
+1. Structured noise reduction: don't store "raw junk" in memory
+Always-on desktop awareness produces a huge amount of junk. The first step is to filter it out locally:
+* Drop the menu bar, Dock and status indicators that never change;
+* Turn the AX tree and the OCR coordinate grid into a dense, clean Markdown / JSON tree;
+* […]10MB of screenshot pixels get compressed into a structured context card of less than 2KB.
+2. Tiered on-device memory
+All data stays on the user's device (local disk and memory only), in three tiers:
+* Tier 1: millisecond-level working memory (working context)
+    * Lives only in an in-memory ring buffer and holds the text you selected, the structure of the active window and any errors from the last 5–10 minutes. This is the live scene for the current answer.
+* Tier 2: local vector and full-text index (vector & FTS5)
+[…]
+    * Tags the events of the past few hours or even days with timestamps, bundle IDs and semantic vectors. Runs fully offline and uses no network at all.
+* Tier 3: entity and relationship graph (lightweight KG / structured ledger)
+[…]
+3. Just-in-time context injection
+When the user calls up OrdCat with a question (for example: "what were the experiment parameters in the paper I was just reading?"):
+* On-device retrieval leads: OrdCat first checks relevance in the local vector store and pulls only the 3 most relevant context snippets (maybe just 800 tokens).
+* Assemble a standard prompt: those 800 tokens plus the state of the current foreground window become a standard payload.
+[…]
+4. Fully decoupled from the model: BYOM (Bring Your Own Model)
+[…]
+* Today you use Claude 3.5 Sonnet to debug tricky logic, and OrdCat injects this local context;
+* Tomorrow you're offline and switch to a local Ollama / DeepSeek-R1, and OrdCat injects the very same local context;
+* The day after, you switch to Gemini 2.0 Live for a voice chat, and it can still pull up the code snippet you selected on your desktop three days ago.
+III. Conclusion
+On-device engineering doesn't fight the model's context length head-on. Through "local structured awareness + tiered on-device retrieval + a decoupled gateway", it makes the context-length problem go away at the system level:
+1. For the model: everything it receives is "golden context", highly distilled on the device, tiny and highly relevant, with no more bloated, lossy prompts and expensive bills;
+2. For the user: 100% of the data stays on the Mac's disk and in memory, with no lock-in to a cloud vendor. Switch to the newest, strongest model any time, and your personal desktop memory and the companion's "mind" are never lost.
+
+When it's done, give me a test checklist I can use to test and sign off on the result
+
+#### 14:43 🐈‍⬛ Hark
+
+Got it, this is OrdCat's brain. I'll follow your four-layer architecture: read the AX tree directly with OCR as a fallback, local masking and frame dropping, a three-tier local memory store, and on-demand assembly of 2K–4K of context, plus on-screen highlights, an on/off switch and a hotkey. You'll get it together with the test checklist.
+
 #### 14:45 🧑 Lang
 
 Give me a version architecture that can push updates directly, so later changes don't need a fresh download and just update in place, and show version info and an update notice inside the app
@@ -163,6 +307,80 @@ https://github.com/langideas/OrdCat/releases/tag/v0.2.5
 #### 14:57 🐈‍⬛ Hark
 
 The test and acceptance checklist is in the repo's docs folder; here it is. Send me anything that fails as you go, and I'll fix it and push an update.
+
+#### 14:57 🐈‍⬛ Hark
+
+OrdCat v0.2 test checklist
+
+**A. Install and update**
+- A1 Put it in Applications, right-click → Open launches it, the cat appears on the right, and 🐈‍⬛ is in the menu bar
+- A2 Right-click the cat → About shows v0.2.x; the first line of the menu bar menu shows the version too
+- A3 Click "Check for updates": says it's up to date
+- A4 When there's a new version: the cat pops up a bubble and the menu bar shows "Update to v…"
+- A5 Click "Update now": downloads, replaces and restarts by itself, and chats and settings are still there
+- A6 Change the announcement in config/remote.json and restart: the new announcement pops up, no new release needed
+
+**B. Cat interaction regression**
+- B1 Mouse near the cat: it leans out; move away: it pulls back
+- B2 Right-click the cat opens Settings directly
+- B3 ⌘V paste works in the settings fields
+- B4 "↗ Full chat" opens a separate window, and the history is still there after a restart
+- B5 📎 or drag in an image, PDF or text file and it sends
+- B6 Talk with ⌃⌥Space; after a pause it sends automatically and answers out loud
+- B7 Drag-select text: the cat perks up its ears, "Take a look" and "Translate" work, and the clipboard isn't changed
+
+**C. Perception switch**
+- C1 ⌃⌥D turns it on/off, and 🐈‍⬛👀 in the menu bar changes with it
+- C2 Settings, the menu and the hotkey all show the same state
+- C3 Changing it to ⌃⌥P takes effect immediately
+- C4 Without permission it asks for "Accessibility"
+- C5 After turning it off, answers no longer refer to the screen
+
+**D. Perception and answers**
+- D1 On a web page, asking "what am I looking at?" gives the title and key points
+- D2 With an error in an editor/terminal, asking how to fix it quotes the original error
+- D3 Asking "where do I click to save?" puts an amber highlight box on that spot on screen
+- D4 In image/canvas apps, with Screen Recording allowed, OCR can still read the text
+- D5 With "Attach screenshot" on and a vision model, it can describe what's on screen
+
+**E. Memory hub**
+- E1 A page you looked at 10 minutes ago can be recalled
+- E2 "View current context" has four parts: current screen / last 10 minutes / related memories / your usual stuff
+- E3 Tokens stay within the budget (3500 by default)
+- E4 After switching models it can still recall the previous day
+- E5 With the window still for 2 minutes, "dropped duplicates" goes up
+- E6 After "Clear memory" nothing is recalled; "Data folder" opens
+- E7 Change retention to 1 day, restart, and old records are cleaned up
+
+**F. Privacy and masking**
+- F1 sk- / gsk_ / ghp_ style keys on screen show as "masked"
+- F2 "password: 123" and "密码：123" get masked
+- F3 Password field contents never show up
+- F4 1Password / Keychain / password apps are never read
+- F5 Apps listed under "Excluded apps" are never read
+- F6 No network traffic other than the model API and the GitHub update check
+
+**G. Performance**
+- G1 Perception off, idle: CPU ≤ 0.1%
+- G2 Perception on, normal use: CPU ≤ 2% on average
+- G3 Memory: ≤ 40 MB off, ≤ 80 MB on
+- G4 Memory store after a day of use ≤ 50 MB
+- G5 When the target app hangs, the cat doesn't
+- G6 Perception adds ≤ 1.5 s to the time to first word
+
+**Known limitations**: not signed with an Apple developer certificate, so permissions may need to be ticked again after an update; OCR and screenshots need macOS 14 or later; web content in Chrome partly relies on OCR.
+
+#### 15:02 🧑 Lang
+
+Do I need to uninstall the previous version before installing?
+
+#### 15:02 🐈‍⬛ Hark
+
+No need. Click 🐈‍⬛ in the menu bar and choose "Quit OrdCat", then drag the new OrdCat.app into Applications and choose "Replace" when asked. Your chats, settings and API key are all kept. If an old copy is sitting in Downloads, delete it so you don't open the wrong one.
+
+#### 15:02 🐈‍⬛ Hark
+
+If selection hints or desktop perception don't respond after installing, go to System Settings → Privacy & Security → Accessibility, remove the old OrdCat with the minus button, then add it again and switch it on.
 
 #### 15:14 🧑 Lang
 
@@ -240,10 +458,6 @@ v0.2.11 is out. Once you grant permissions, the cat restarts itself so they take
 
 https://github.com/langideas/OrdCat/releases/tag/v0.2.11
 
-#### 16:26 🐈‍⬛ Hark
-
-It's doable, and you're already halfway there: the cat can already see where every button on the screen is. I'd suggest building it in three layers, highlighting each step for you to confirm before it acts. For PPTs, generating the file directly is far more reliable than clicking the mouse step by step.
-
 #### 16:32 🧑 Lang
 
 In its reply it couldn't recognize the user names on the chat page. Is that a model problem, or can the hub architecture solve it?
@@ -268,7 +482,7 @@ OK, add it to the hub architecture first, then add model options to the model se
 
 #### 16:45 🐈‍⬛ Hark
 
-v0.2.12 is out: in WeChat it can tell who said what, and when you ask about an image or video the cat captures the window and hands it to the vision model; for video it also listens to 6 seconds of audio. Settings → Model is now split into Chat / Vision · Video / Dictation / Read aloud. If you use Groq, vision automatically uses the same key; click "Test vision" first, and if it fails switch to SiliconFlow Qwen2.5-VL. Remember to turn on the "Screen Recording" permission.
+v0.2.12 is out: it can now tell who said what in WeChat, and when you ask about an image or video the cat captures the window and hands it to the vision model; for videos it also listens to 6 seconds of audio. Settings → Model is now split into Chat / Vision & video / Dictation / Read aloud. If you use Groq, vision uses the same key automatically, so click "Test vision" first; […]Remember to allow "Screen Recording".
 
 #### 16:45 🐈‍⬛ Hark
 
@@ -296,20 +510,17 @@ Yes, just update from Settings: right-click the cat → Settings → About → c
 | 14:55 | `0c41e3c` | docs: v0.2 test checklist [skip ci] |
 | 15:16 | `d9564fa` | v0.2.6: instant selection switching, restore classic cat & bubble placement |
 | 15:20 | `0a2f940` | v0.2.7: updater installs into /Applications when running translocated or from a read-only folder |
-| 15:27 | `5071aef` | v0.2.8: stable per-Mac local signing, self-install to /Applications, single instance, markdown in bubble |
 | 15:51 | `44fd4e2` | v0.2.9: share current page chip in bubble, voice settings tab with natural system voices and cloud TTS |
 | 15:53 | `16153fb` | fix duplicate name |
 | 15:55 | `51ed3f7` | notes [skip ci] |
-| 16:23 | `45ef523` | v0.2.11: auto-relaunch on accessibility grant, signing diagnostics + repair, page-first context with topics |
 | 16:42 | `5f51b0b` | v0.2.12: chat-app speaker layout, vision model for pictures/video frames, video audio, cloud STT, model tab panes |
-
 
 
 ---
 
 ## 2026-11-15 (Sun)
 
-> 7 messages (Lang 3) · public repo commits 2
+> 6 messages (Lang 2) · public repo commits 1
 
 ### Conversation
 
@@ -326,6 +537,31 @@ The sidebar is written: New chat, Search, Projects (with project notes), All cha
 
 v0.2.13 is out; install it from Settings → About → "Check for updates". Open the full chat window and the new sidebar is on the left: New chat (⌘N), Search, Projects, All chats, and you can filter by category.
 
+#### 15:17 🐈‍⬛ Hark
+
+How to use the v0.2.13 sidebar
+
+**📁 Projects**
+- Click "＋ New project" and put an emoji in front of the name as its icon, e.g. "🏋️ Fitness plan"
+- Click a project to see only its chats; new chats you start there go into that project automatically
+- Right-click a project → "Project notes": write the background and requirements, and the cat reads them first in every chat of that project
+- You can also rename, 📌 pin or delete it (optionally delete only the project and keep the chats)
+
+**🏷️ Categories**
+- Each chat is sorted automatically by content into: 💻 Coding / 💼 Work / 📚 Study / 💰 Finance / 🎨 Creative / 🌐 Web / 🏠 Life / 💬 Chit-chat
+[…]
+- Click "Category ▾" next to "All" to filter; ✕ goes back to All
+
+**💬 Chats**
+- Right-click a chat: Rename, Pin, Change category, Move to project, Delete
+- Each chat carries only its own context, so a new chat isn't thrown off by old topics
+- If you chat in the bubble again after 2 hours, or share a new web page, it starts a new chat automatically
+- Your earlier chat history was split into separate chats by time, so nothing is lost
+
+**Other**
+- ◧ at the bottom collapses/expands the sidebar; "Delete chat" deletes only the current one
+- Clear all: right-click an empty spot in the sidebar, or in Settings
+
 #### 20:14 🧑 Lang
 
 How's this reply? It's also the direction I want this project to go in the future
@@ -334,16 +570,7 @@ How's this reply? It's also the direction I want this project to go in the futur
 
 #### 20:14 🐈‍⬛ Hark
 
-The direction comes across clearly, and the closing line, "I don't want it to turn into yet another productivity tool", has real attitude. Just one change: controlling the desktop isn't built yet, so saying "it'll be able to later" is safer, so nobody tries it and says it doesn't work. It also answers his questions about voice and vision while you're at it.
-
-#### 21:34 🧑 Lang
-
-Could this feature work in my OrdCat?
-📎 `IMG_0659.jpeg` (screenshot not published)
-
-#### 21:35 🐈‍⬛ Hark
-
-Yes, and it uses three things OrdCat already has: reading web pages, on-device memory and coordinate highlighting. The limitation is that it only works with X in a browser on the Mac; it can't read the X app on an iPhone. Want me to build it first as v0.2.14, "X Companion"?
+The direction comes across clearly, and the closing line, "I don't want it to turn into another productivity tool", has real attitude. […]It also answers his question about voice and images.
 
 ### Code & releases
 
@@ -352,15 +579,13 @@ Yes, and it uses three things OrdCat already has: reading web pages, on-device m
 | Time | Commit | Description |
 |---|---|---|
 | 15:13 | `b29aa18` | v0.2.13: chat window sidebar with conversations, categories and projects |
-| 22:02 | `9a04aad` | v0.2.14: X Companion mode (person cards, point+verify, reply filter, reply drafts) |
-
 
 
 ---
 
 ## 2026-11-16 (Mon)
 
-> 42 messages (Lang 16) · public repo commits 0
+> 50 messages (Lang 18) · public repo commits 8
 
 ### Conversation
 
@@ -372,6 +597,37 @@ What does this popup that appears on every update mean?
 #### 16:04 🐈‍⬛ Hark
 
 That's macOS asking whether the cat may read the model API key stored in your keychain. It's safe. Enter your Mac login password and click "Always Allow". If it still pops up after the next update, it means the signature isn't staying stable. Want me to fix that too?
+
+#### 16:15 🧑 Lang
+
+[…]
+Screenshot 3: the tab bar in Settings is blurry. Make the UI sharp, add a UI size control and let pages scroll up/down/left/right
+Screenshot 4: in the full chat window, get rid of the "…" truncation in the chat history and show proper titles that match the content
+[…]
+📎 `image.png` (screenshot not published)
+📎 `image.png` (screenshot not published)
+
+#### 16:24 🐈‍⬛ Hark
+
+What changed in v0.2.19
+
+[…]
+3. **Settings**: the top is now clear, large buttons; you can drag the window edges to resize; at the bottom you can choose a "UI size" (Small / Standard / Large / Extra large); when content doesn't fit you can scroll up, down, left and right.
+4. **Chat history titles**: the column used to be just a sliver wide; now it uses the full sidebar width. After the first answer in a new chat, the cat gives it a short title that says what it's about.
+[…]
+6. **Also**: the model key is now read only once per launch, so you'll see far fewer keychain prompts.
+
+#### 16:47 🐈‍⬛ Hark
+
+The first draft of the website is done: a dark night-time look, the cat peeking out from the right and blinking, and every download button pointing to the latest version on GitHub. […]Tell me whatever you'd like to change[…]
+
+#### 18:40 🐈‍⬛ Hark
+
+[…]I'll change the voice button's icon and add a hotkey hint, and add pause/interrupt for read-aloud, then ship a new version.
+
+#### 18:51 🐈‍⬛ Hark
+
+[…]The microphone is now a waveform icon, and hovering over it shows the hotkey. While reading aloud there are pause and stop buttons next to the title, and Esc interrupts it too. Let me know how it feels once you've tried it.
 
 #### 21:45 🧑 Lang
 
@@ -417,41 +673,64 @@ Frozen again
 
 It's not frozen; it's waiting on this keychain popup. Enter your Mac login password in the password field and click "Always Allow". It may ask two or three times in a row; do the same each time. When you opened it from Finder before, this popup was hidden behind other windows, so the cat kept waiting and the system reported that it "is not open".
 
-#### 22:39 🧑 Lang
+#### 21:51 🐈‍⬛ Hark
 
-Why does it keep showing "Reading" from image 1 and then switch to "Browsing X" in image 2?
+That one's on me: after an update the keychain asks for permission again, and the cat just sits there waiting at launch. In the next version it starts first and reads the key in the background, so the prompt can never block it again. After you click Allow, can you tell me whether the cat is back to normal?
+
+#### 21:52 🧑 Lang
+
+It's this prompt that's frozen. It doesn't respond and I can't type in it
+
+#### 21:52 🐈‍⬛ Hark
+
+I see. The cat froze and dragged the prompt down with it. First run killall -9 OrdCat SecurityAgent in Terminal to close them. Then open Keychain Access, search for ordcat in the top right and delete every entry it finds. After that the cat won't prompt when it opens; you'll just need to enter your API key once more in Settings. The fixed version is building and will be ready in a few minutes.
+
+#### 21:54 🐈‍⬛ Hark
+
+v0.2.23 is ready with both fixes: the cat no longer touches the keyboard or clipboard while you're recording the screen, and the keychain prompt can't freeze it anymore. Paste this line into Terminal to install it:
+killall -9 OrdCat SecurityAgent; cd /tmp && rm -rf oc && mkdir oc && cd oc && curl -L -o o.zip && ditto -x -k o.zip . && rm -rf /Applications/OrdCat.app && mv OrdCat.app /Applications/ && open /Applications/OrdCat.app
+Once it's installed, try a recording. Does it save to the desktop now?
+
+#### 21:54 🐈‍⬛ Hark
+
+https://github.com/langideas/OrdCat/releases/tag/v0.2.23
+https://github.com/langideas/OrdCat/releases/download/v0.2.23/OrdCat-macOS.zip
+
+#### 21:54 🐈‍⬛ Hark
+
+The download URL got eaten in that command, so use this complete one.
+
+#### 21:54 🐈‍⬛ Hark
+
+```bash title="Install OrdCat v0.2.23"
+killall -9 OrdCat SecurityAgent; cd /tmp && rm -rf oc && mkdir oc && cd oc && curl -L -o o.zip https://github.com/langideas/OrdCat/releases/download/v0.2.23/OrdCat-macOS.zip && ditto -x -k o.zip . && rm -rf /Applications/OrdCat.app && mv OrdCat.app /Applications/ && open /Applications/OrdCat.app
+```
+
+#### 22:25 🧑 Lang
+
+Why do I have to reinstall? Can't it just update? And do I need to delete the old folder?
+
+#### 22:26 🐈‍⬛ Hark
+
+Normally it still updates by itself. You need to install by hand this time because the updater lives inside the cat, and v0.2.21 froze as soon as it launched, so it couldn't update itself. Once v0.2.23 is installed, automatic updates work again.
+
+#### 22:26 🐈‍⬛ Hark
+
+No need to delete anything. That command already replaced the old version in Applications, and your chats, memory and settings are all still there. If there's an old OrdCat download or app left in Downloads, you can delete it so you don't open the old one by mistake.
+
+#### 23:01 🧑 Lang
+
+Also, after resizing, the content doesn't adapt, the layout looks really bad, and some things are cut off
 📎 `image.png` (screenshot not published)
+
+#### 23:04 🧑 Lang
+
+Is this a problem on the model's side, or with our on-device hub architecture?
 📎 `image.png` (screenshot not published)
 
-#### 22:41 🐈‍⬛ Hark
+#### 23:05 🐈‍⬛ Hark
 
-Found it: the cat couldn't read the layout of this kind of post page, and after 5 seconds with no result it fell back to the greeting. I've changed it to use the post text from the tab title directly, which usually gives a summary in under a second; and when you switch to another page it won't get stuck on "Browsing X" anymore. Building the new version now.
-
-#### 22:48 🧑 Lang
-
-Auto-filling a reply after you pick one still isn't working. Please check it and fix it
-📎 `image.png` (screenshot not published)
-
-#### 22:49 🐈‍⬛ Hark
-
-Found the problem: before, it just blindly pressed ⌘V. The browser hadn't come back to the front and the cursor wasn't in the box, yet it still reported "Filled in". Now it first finds the reply box, puts the cursor in it, then pastes, checks the result afterwards, and if the text didn't go in, it writes it a different way. Building now.
-
-#### 22:52 🐈‍⬛ Hark
-
-v0.2.25 is out, and the cat will update itself. Now when you click a suggested reply, it finds the reply box and fills it in by itself even if you haven't opened the box first. It only fills it in and never posts. If it still doesn't go in, it will say plainly "Copied"; if that happens, just send me a screenshot of the message.
-
-#### 22:52 🐈‍⬛ Hark
-
-https://github.com/langideas/OrdCat/releases/tag/v0.2.25
-
-#### 22:59 🧑 Lang
-
-This feature has problems: when the post popup appears and I click "Where is it", it marks a wrong, incorrect spot. Is there a way to turn this into something with a better user experience, instead of marking the wrong place? Also, after I click to pick a reply, it still doesn't paste into the reply box automatically (if that can't be done, forget it)
-📎 `image.png` (screenshot not published)
-
-#### 23:00 🐈‍⬛ Hark
-
-It boxed the wrong spot for two reasons: it mistook the profile bio for the post, and it recorded the position when the popup appeared, so as soon as you scrolled it drifted. I've added a smoother "Open": one click takes you straight into that post and the card summarizes it automatically; "Where is it" now also re-locates the spot at the moment you click it. Building now.
+It's the model's rate limit, not the hub crashing: Groq's free tier only gives 8,000 tokens per minute, 4,412 were already used this minute, and this request needed another 3,671. That said, the page context we send each time really is on the large side. I've made it wait a few seconds and retry automatically, trimming the context when needed. Building now.
 
 #### 23:07 🧑 Lang
 
@@ -461,10 +740,6 @@ The highlight ring for key points shows up only some of the time. It needs to ma
 #### 23:08 🐈‍⬛ Hark
 
 Found the cause: when sharing a page, what went to the model was plain text with no positions, read from the very top of the page, so the ring only appeared some of the time. Now it reads the part you can see first, ties each key point to a specific line, and re-locates it once more right before drawing the ring. Building now.
-
-#### 23:09 🐈‍⬛ Hark
-
-Both X Companion fixes are built into v0.2.27: the popup has a new "Open" that takes you straight into the post, and "Where is it" searches again at the moment you click; if it can't find the spot, it says so instead of circling something random. Please try auto-paste once more; if it still doesn't work, I'll switch it to copy only, so you click once and press ⌘V.
 
 #### 23:09 🐈‍⬛ Hark
 
@@ -478,14 +753,14 @@ v0.2.29 builds cleanly: when you ask for "Key points" while sharing a page, each
 
 https://github.com/langideas/OrdCat/releases/tag/v0.2.29
 
-#### 23:12 🧑 Lang
+#### 23:14 🧑 Lang
 
-Is this a model problem, or something else? It told me to click and open it myself instead of running the agent feature to open Notes
+The Model page is blank. Did you touch something? And the text has gone blurry too!
 📎 `image.png` (screenshot not published)
 
-#### 23:13 🐈‍⬛ Hark
+#### 23:15 🐈‍⬛ Hark
 
-It's not the model. Our check for "this is a request to do something" was too rigid: it only recognized messages starting with "help me + action", and anything else was treated as normal chat. I've loosened it, so "open Notes" and "can you help me…?" will both go straight to action. Building now.
+Yes, that was me, sorry. The "centering" change I just made to the settings pages left them blank and made the text fuzzy. […]
 
 #### 23:16 🧑 Lang
 
@@ -502,10 +777,6 @@ The fix, v0.2.31, is built: the Model page and the others display again, and the
 #### 23:18 🐈‍⬛ Hark
 
 https://github.com/langideas/OrdCat/releases/tag/v0.2.31
-
-#### 23:20 🐈‍⬛ Hark
-
-The fix for "help me operate my computer" is in v0.2.31 (just install the latest version). After updating, say "open Notes" to the cat, and it should show "🤖 OK, let me try" and walk you through it step by step.
 
 #### 23:21 🧑 Lang
 
@@ -549,13 +820,27 @@ v0.2.33 is ready: the blank Model page is fixed, "UI size" is gone, and the cont
 
 https://github.com/langideas/OrdCat/releases/tag/v0.2.33
 
+### Code & releases
+
+**OrdCat (public repo)**
+
+| Time | Commit | Description |
+|---|---|---|
+| 21:45 | `b9ce107` | Never send ⌘C / touch clipboard while screenshot or screen recording UI is active |
+| 21:51 | `48bd3d0` | Read keychain in background at launch so a keychain prompt never blocks startup |
+| 23:05 | `ebf8f00` | LLM: auto-retry on 429/413 rate limit with trimmed context, friendly message |
+| 23:08 | `8cefbb7` | Page share: numbered visible-first lines, [[el:N]] grounding, fallback matching, relocate before ring |
+| 23:14 | `a84e734` | Revert settings page centering (blank pages, blurry text) |
+| 23:31 | `acde5fc` | Settings: fix blank first page, auto-fit pages to window (remove size bar); app-wide light/dark and 中文/English |
+| 23:32 | `3f13729` | Fix compile: documentView cast |
+| 23:35 | `c2dbc03` | Notes: v0.2.33 [skip ci] |
 
 
 ---
 
 ## 2026-11-17 (Tue)
 
-> 7 messages (Lang 3) · public repo commits 0
+> 14 messages (Lang 4) · public repo commits 2
 
 ### Conversation
 
@@ -588,15 +873,62 @@ OK, only the Settings window; the chat window and the bubble stay as they are. F
 
 The Settings window is completely rewritten, as v0.2.34. Sections are now on the left and content on the right, pages no longer scale, and the text is crisp at native system resolution. Options are grouped into rounded cards, checkboxes are now toggle switches, and Appearance and Language sit at the top of the "Cat" page. No functionality changed, and the chat window and the bubble weren't touched. I can't test it on a Mac on my side, so please open Settings after updating and send me a screenshot of anything that still looks messy.
 
+#### 12:01 🐈‍⬛ Hark
+
+https://github.com/langideas/OrdCat/releases/tag/v0.2.34
+
+#### 12:04 🐈‍⬛ Hark
+
+Sorry, my mistake: in the new layout the pages had no fixed height, so the window got squashed into a strip. It's fixed. The window now always opens at 780×580, with a minimum of 640×440. Building v0.2.35.
+
+#### 12:07 🐈‍⬛ Hark
+
+v0.2.35 is ready. The settings window no longer collapses into a strip and opens at full size. Please update and take another look, and send me a screenshot if anything's still off.
+
+#### 12:07 🐈‍⬛ Hark
+
+https://github.com/langideas/OrdCat/releases/tag/v0.2.35
+
+#### 12:10 🧑 Lang
+
+Settings won't open, so I can't update
+
+#### 12:10 🐈‍⬛ Hark
+
+You can update without opening Settings: quit OrdCat completely and open it again. After about 6 seconds the cat pops up "New version v0.2.35"; just click "Update now". The version line in the menu also changes to an update item, and clicking it works too. If nothing pops up, download OrdCat-macOS.zip from this release, unzip it and drag it into Applications to replace the old version.
+
+#### 12:10 🐈‍⬛ Hark
+
+https://github.com/langideas/OrdCat/releases/tag/v0.2.35
+
+### Code & releases
+
+**OrdCat (public repo)**
+
+| Time | Commit | Description |
+|---|---|---|
+| 11:58 | `e26e63b` | Settings window rewritten: sidebar + native Auto Layout pages, no scaling |
+| 12:04 | `f2f84f8` | Fix settings window collapsing to a title bar |
 
 
 ---
 
 ## 2026-11-20 (Fri)
 
-> 29 messages (Lang 14) · public repo commits 0
+> 94 messages (Lang 35) · public repo commits 5
 
 ### Conversation
+
+#### 13:22 🧑 Lang
+
+Can the website's home page have a video? […]
+Change "the little cat curled up at the edge of your screen" to "the AI cat that keeps you company forever",
+
+📎 `image-19ef19875b01.webp` (screenshot not published)
+
+#### 13:22 🐈‍⬛ Hark
+
+The headline now reads "the AI cat that keeps you company forever"; refresh and you'll see it. A video works: I'd use the 28-second demo video v3 we made earlier and put it under the headline in place of that code screenshot. OK? […]
 
 #### 13:29 🧑 Lang
 
@@ -604,9 +936,7 @@ Change this black cat icon on the homepage to look like the cat in the app, with
 
 ![image.webp](../zh/assets/uploads/image-e4caab089f48.webp)
 
-
 ![image.webp](../zh/assets/uploads/image-7bdcffacfe8a.webp)
-
 
 #### 13:30 🧑 Lang
 
@@ -622,17 +952,23 @@ Once you've designed the logo, swap the one in the top-left corner too. And this
 
 ![image.webp](../zh/assets/uploads/image-9d7a23b719bd.webp)
 
-
 #### 13:35 🧑 Lang
 
 "Adopt your very own AI cat and bring it home", and keep the English in sync too
 
 ![image.webp](../zh/assets/uploads/image-54c9664d517f.webp)
 
-
 #### 13:36 🐈‍⬛ Hark
 
 The website is updated; refresh to see it. The homepage cat is now the same one as in the app: it blinks, its eyes follow the mouse, its ears perk up when you get close or select text, and it talks when you click it. The top-left corner has the new logo, with OrdCat in the rounded Fredoka font in theme yellow and "序数猫" next to it. In the top-right you can switch 中/EN and Auto/Light/Dark, and the footer now reads "Adopt your very own AI cat and bring it home", with the English in sync. I haven't touched the app's own icon; should I switch that to the new logo too? The demo video is still in progress.
+
+#### 13:36 🐈‍⬛ Hark
+
+📎 `preview.png`
+
+#### 13:41 🧑 Lang
+
+This new logo still doesn't work. Design it exactly like the cat in the app, including the colors and color codes. Only swap it in once I've confirmed I'm happy with it. And no 序数猫 characters next to it (I was just telling you what it's called)
 
 #### 13:42 🧑 Lang
 
@@ -640,9 +976,11 @@ Keep working on the homepage. What I said was it should be the same as the cat i
 
 ![image.webp](../zh/assets/uploads/image-f3aef23aa9b9.webp)
 
-
 ![image.webp](../zh/assets/uploads/image-4c0dc079ae93.webp)
 
+#### 13:43 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v4.mp4` (not included in this repo)
 
 #### 13:46 🐈‍⬛ Hark
 
@@ -658,7 +996,6 @@ The homepage cat is fixed and live: it uses the exact sizes and color codes from
 Check the page layout again. I told you to put the homepage cat in the same spot as before, not move it to the side. The cat should peek out from where it was before, not wreck the whole layout!
 
 ![image.webp](../zh/assets/uploads/image-ef8394a275ea.webp)
-
 
 #### 13:52 🐈‍⬛ Hark
 
@@ -676,6 +1013,26 @@ None of the logo designs really work. Try again: the colors are too dark, and th
 
 I've redesigned it in 6 directions, none of them black anymore, keeping the app's glowing amber eyes as the signature. Each one leans into something different: warmth, tech, the peeking soul, chatting with you, a neural network, and an Ord inscription. My top pick is ③, the peeking cat, which is the most consistent with the app; ② reads most clearly as a small icon. Which one do you like, or would you like to mix a few?
 
+#### 13:54 🐈‍⬛ Hark
+
+📎 `logo_v2.png`
+
+#### 13:57 🧑 Lang
+
+The video content is approved, but the resolution isn't good enough and needs to be sharper. The brand logo in it also needs changing, but there's no rush: remind me to change it together once I've settled on the logo design!
+
+#### 13:58 🐈‍⬛ Hark
+
+OK, I'm re-rendering every frame in 4K and will export a 4K version plus a much sharper 1080p one. I'll remind you about the logo once you've picked a design, and we'll change it together.
+
+#### 14:03 🐈‍⬛ Hark
+
+Fixed and live. The line of Chinese at the bottom of the English version is gone, and the footer now reads "© 2026 OrdCat · Lang"; […]I ran a script over all 4 pages in English and checked the text line by line: the only Chinese left is "中文" on the language switch in the top right. […]
+
+#### 14:05 🐈‍⬛ Hark
+
+I took a different approach and redid 4 options, left to right: A, an app-icon-style peeking cat on a pale lavender-peach background; B, a single-stroke line cat with an orbit-like outer ring; C, a cute 3D blue-purple cat tilting its head in thought, with a halo; D, a gradient cat head ringed by a star trail, the clearest at small sizes. Pick one and I'll refine it into a clean vector version. Which direction is closest? If none of them is right, one or two logos you like as references would speed things up a lot.
+
 #### 14:06 🧑 Lang
 
 I've got it: use just the cat's yellow eyes for the logo, but the look in the eyes has to feel gentle and harmless
@@ -683,6 +1040,66 @@ I've got it: use just the cat's yellow eyes for the logo, but the look in the ey
 #### 14:07 🐈‍⬛ Hark
 
 Great idea: a pair of eyes alone is enough to recognize it. I made 4 gentle expressions: 1 contented half-closed eyes, 2 smiling crescent eyes, 3 round, glossy eyes, 4 a slow blink. I'd go with 4: in cat language a slow blink means "I trust you", so it's the gentlest and has the best story behind it. The top row is on the purple app icon background, the bottom row on a light background. Which expression do you like, and purple or light background?
+
+#### 14:07 🐈‍⬛ Hark
+
+📎 `sheet.png`
+
+#### 14:08 🐈‍⬛ Hark
+
+The high-res version is ready: the same content you approved, 50 seconds. The 4K version (3840×2160) is for the website and big screens; the 1080p one is scaled down from 4K, much sharper than before and good for social media. The end card still has the old logo. Once you've settled on the new logo, I'll swap it in the video and on the website together.
+
+#### 14:08 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v4_4K.mp4`
+
+#### 14:08 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v4_1080p.mp4`
+
+#### 14:09 🧑 Lang
+
+The base color is our app cat's color code. Just use the yellow eye color of the cat in the app as it is now
+
+#### 14:10 🐈‍⬛ Hark
+
+Done with the app's colors: the cat's fur #121214 as the base, eyes #FFB547, with the eye shape and glow taken from the app too. The gentleness comes through the expression: 1 eyes open as they are, 2 soft eyes tilted slightly outward, 3 relaxed and half-closed, 4 a slow blink. Each comes in medium and small sizes so you can see whether it's still recognizable when small. I'd still go with 4. Which one do you like?
+
+#### 14:10 🐈‍⬛ Hark
+
+📎 `sheet.png`
+
+#### 14:10 🧑 Lang
+
+Just design it like this one in the Dynamic Island
+
+![image.webp](assets/uploads/image-5a9b9329c4bb.webp)
+
+#### 14:11 🐈‍⬛ Hark
+
+Done, based on those eyes in the Dynamic Island: black background, #FFB547 pill-shaped eyes and a soft glow, with the eye size and spacing in the same proportions as your screenshot. It's recognizable from the big icon all the way down to 32px. Shall we go with this one? If so, I'll put it on the website and the video's end card, and should I change the app icon too?
+
+#### 14:11 🐈‍⬛ Hark
+
+📎 `preview.png`
+
+#### 14:13 🧑 Lang
+
+Is the resolution good enough for a logo?
+
+![image.webp](assets/uploads/image-056956546509.webp)
+
+#### 14:14 🐈‍⬛ Hark
+
+The 3D cat in your screenshot isn't good enough for a logo. It's a 1024px bitmap, which is fine at app icon size, but zoom in and the lower half has blotchy smudges, the edges are soft, and it can't be scaled up for print without losing quality. The new eye logo is a vector, sharp at any size, so it meets the standard. Shall we go with the eye version?
+
+#### 14:14 🧑 Lang
+
+Not this one. This is the one in the video that needs changing
+
+#### 14:14 🐈‍⬛ Hark
+
+Got it, it's the 3D cat on the video's end card, and it doesn't hold up: the original is only 556px, so in 4K it's blown up almost twice, with soft edges and smudges on the lower half. Should I replace it with the new eye logo (vector, perfectly sharp), or keep the 3D cat and remake it in high resolution at 2048px or more?
 
 #### 14:15 🧑 Lang
 
@@ -694,9 +1111,7 @@ The website now has the new logo; the navigation and the browser tab icon both u
 
 #### 14:16 🐈‍⬛ Hark
 
-
 ![ordcat-logo-2048.png](../../brand/ordcat-logo-2048.png)
-
 
 #### 14:16 🐈‍⬛ Hark
 
@@ -710,6 +1125,22 @@ The background is too dark. Use the same color family as the cat's background in
 
 The background is now the graphite gray of the 3D cat in the app, sampled straight from the cat itself, slightly brighter at the top left and darker at the edges, matching the cat's texture. The website is updated, and the SVG and full PNG set in the zip are replaced with the new version.
 
+#### 14:19 🐈‍⬛ Hark
+
+![ordcat-logo-2048.png](../../brand/ordcat-logo-2048.png)
+
+#### 14:19 🐈‍⬛ Hark
+
+📎 `OrdCat-logo.zip`
+
+#### 14:20 🧑 Lang
+
+OK, this is the one. Remember to always use it as the logo from now on, and sync it to the GitHub repo
+
+#### 14:21 🐈‍⬛ Hark
+
+Noted: from now on this is the OrdCat logo. […]The push to the public repo skipped the automatic build, so no new version was created. Should the video's end card and the app icon switch to it too?
+
 #### 14:25 🧑 Lang
 
 Start on the video downloads too. The video also needs an English-only version, and when it's shown on the website, the Chinese site must show the Chinese video and the English site the English video. Everything else needs to be consistent as well, and switch the app icon to it too.
@@ -717,6 +1148,45 @@ Change the ending of this video too, and make the OrdCat wordmark yellow as well
 
 ![image.webp](../zh/assets/uploads/image-a46d7c5ec207.webp)
 
+#### 14:27 🧑 Lang
+
+Switch the menu bar icon and the "OrdCat" in the top-left corner of the cat's bubble to it as well (but here there must be no background or border, just the pill-shaped eyes; it has to fit everywhere else too and feel consistent overall),
+
+![image.webp](assets/uploads/image-6ecc5d448521.webp)
+
+📎 `image-20396ee3da7d.webp` (screenshot not published)
+
+#### 14:28 🧑 Lang
+
+Same for the logo in the top-left corner of the website's home page; the background and border don't fit
+
+#### 14:31 🐈‍⬛ Hark
+
+All switched. The website's top-left corner now shows just the pill-shaped eyes with no background, checked in both light and dark themes. In the app: the menu bar and the bubble's top-left corner use the pill eyes on a transparent background (with a small green dot next to them when desktop perception is on), the eyes also appear before names in the chat history and as the default avatar, and the app icon is now the new logo. […]
+
+#### 14:31 🐈‍⬛ Hark
+
+📎 `nav2.png`
+
+#### 14:32 🐈‍⬛ Hark
+
+The video is rendering in two versions, Chinese and English-only: the end card uses the new logo, the OrdCat wordmark is now yellow (in the same font as the website), and the small icon in the notification at the start has been changed too. The website already has a video section ready: Chinese plays the Chinese version, and switching to EN plays the English one.
+
+#### 14:33 🧑 Lang
+
+Can the logo in the website's top-left corner blink like the cat does?
+
+#### 14:34 🧑 Lang
+
+For the app, just push the update
+
+#### 14:34 🐈‍⬛ Hark
+
+Yes, it's live: the eyes in the website's top-left corner now blink in the same rhythm as the cat, randomly every 2 to 6 seconds and occasionally twice in a row, on all four pages. Refresh ordcat.de to see it (the cache may take a minute or two).
+
+#### 14:38 🐈‍⬛ Hark
+
+Pushed, and v0.2.38 is out. Everyone's OrdCat will get the update automatically, or you can click "Check for updates" in About. If anything's wrong, one word from you and I'll roll back to v0.2.37.
 
 #### 14:46 🧑 Lang
 
@@ -730,12 +1200,57 @@ Change the top-left corner of the cat's popup back to the yellow OrdCat wordmark
 
 Done, building and checking now: the menu bar eyes are shrunk to about the height of the other icons, the glow is gone, and they blink at the same instant the cat does; the top-left corner of the bubble is back to the yellow OrdCat text.
 
+#### 14:51 🧑 Lang
+
+Is the video not ready yet?
+
+#### 14:52 🐈‍⬛ Hark
+
+Almost. The Chinese version is done, with the new logo and the yellow OrdCat on the end card checked. The English version hit a disk write error on the first export and is exporting again; a few more minutes. You'll get both versions together, and they'll go on the website together too.
+
+#### 14:53 🐈‍⬛ Hark
+
+v0.2.39 is out: the eyes in the menu bar are now the same height as the other icons, without the glow, and they blink whenever the cat blinks; the top-left corner of the bubble is back to the yellow OrdCat text. I can't test on a Mac myself, so after updating could you check whether the size looks right?
+
+#### 14:54 🐈‍⬛ Hark
+
+Both videos are ready: a Chinese version and an English-only version, each in 4K and 1080p, with the new logo and the yellow OrdCat on the end card. They're on the website too: the Chinese page plays the Chinese version, and switching to EN switches to the English one automatically. Anything else you'd like to change?
+
+#### 14:54 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v5_zh_4K.mp4`
+
+#### 14:54 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v5_en_4K.mp4`
+
+#### 14:54 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v5_zh_1080p.mp4`
+
+#### 14:54 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v5_en_1080p.mp4`
+
+#### 14:56 🧑 Lang
+
+Swap the video into the spot where this is. With the video there we don't need this anymore, and the video heading "50 seconds: see how it keeps you company" can go too
+
+![image.webp](assets/uploads/image-3afbb20837d4.webp)
+
+#### 14:57 🧑 Lang
+
+The logo in the website's top-left corner needs resizing too. It's a bit big and doesn't fit the rest
+
+#### 14:57 🐈‍⬛ Hark
+
+All done: the video now sits where that screenshot used to be, and the screenshot and the "50 seconds: see how it keeps you company" heading are gone; […]Refresh ordcat.de to see it.
+
 #### 15:02 🧑 Lang
 
 The logo at the end of the video can't have a background frame either, it needs the blinking animation too, and the eyes shouldn't be too big. Do another pass to make the sizes in the earlier logo designs consistent. Also, all the text in the video looks blurry, it isn't sharp
 
 ![image.webp](../zh/assets/uploads/image-d5540c4e8f42.webp)
-
 
 #### 15:04 🐈‍⬛ Hark
 
@@ -745,13 +1260,193 @@ The logo eyes are now uniformly a size smaller, and the app icon (v0.2.40) and t
 
 The new video is ready: the ending is just two blinking capsule eyes, no background frame; the camera is closer, and the website now uses the 4K version, so text is much sharper on a Mac's Retina screen. The new logo with the smaller eyes is attached as well, and the app icon v0.2.40 is released. Does it still look blurry to you?
 
+#### 15:28 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v6_zh_4K.mp4`
+
+#### 15:28 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v6_en_4K.mp4`
+
+#### 15:28 🐈‍⬛ Hark
+
+![ordcat-logo-1024.png](../../brand/ordcat-logo-1024.png)
+
+![ordcat-logo.svg](../../brand/ordcat-logo.svg)
+
+#### 15:45 🧑 Lang
+
+The video won't play, and the same on the website
+
+#### 15:46 🐈‍⬛ Hark
+
+Found the cause: the export used too high an encoding level and a non-standard color format, which Safari and QuickTime on the Mac don't support. I'm re-exporting all four videos in an Apple-compatible format and will update the website at the same time.
+
+#### 15:53 🧑 Lang
+
+The page title only needs to be OrdCat
+
+![image.webp](assets/uploads/image-d37b3268b726.webp)
+
+#### 15:55 🐈‍⬛ Hark
+
+Re-exported with Apple's standard encoding, and the videos on the website have been replaced too. I can't test on a Mac myself, so please force-refresh the website in Safari (Cmd+Shift+R) and try these two files again. Let me know once they play.
+
+#### 15:55 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v6_zh_4K.mp4`
+
+#### 15:55 🐈‍⬛ Hark
+
+📎 `OrdCat_demo_v6_en_4K.mp4`
+
+#### 15:59 🧑 Lang
+
+Why does the link show 序数猫🐈‍⬛ in Chinese when I share it?
+
+![image.webp](assets/uploads/image-819f8b2081d1.webp)
+
+#### 15:59 🐈‍⬛ Hark
+
+That's the title used only for link previews. It's set separately from the tab title and I missed it earlier; it now says OrdCat too. Chat apps cache old previews, so try sending ordcat.de/?v=2 and it will show the new one.
+
+#### 16:08 🐈‍⬛ Hark
+
+The white screen is actually the video's first frame (it opens with a light fade-in), plus the 4K file loads slowly in mainland China. Fixed: it now shows a cover image first and only loads the video when you press play, and phones automatically get the 1080p version, which is half the size. Ask your friend to refresh and press play again.
+
+#### 16:12 🧑 Lang
+
+Change "No pushing you to grind, just keeping you company" to "Not about productivity, all about company"
+"Uses almost none of your computer's resources, and is there with a single tap when you need it." […]
+No commas or periods
+
+#### 16:14 🧑 Lang
+
+From now on don't ask me about this kind of thing. Anything that has to stay consistent, keep it in sync yourself! And the English translations must not sound machine-translated
+
+#### 16:58 🧑 Lang
+
+Add a "Forever" option to memory too
+
+📎 `image-a699d858a86d.webp` (screenshot not published)
+
+#### 17:03 🐈‍⬛ Hark
+
+Added, and v0.2.42 is out: "Keep memory" now offers 1, 3, 7 and 30 days, plus "Forever". With Forever, old memories are never deleted automatically, and you can still click "Clear memory" whenever you want. The English version shows Forever.
+
+#### 22:10 🐈‍⬛ Hark
+
+v0.2.43 is out, and the build passed. […]The whole app now uses the same amber buttons, which brighten on hover and spring back when clicked. […]I can't test on a Mac myself, so please take a look after updating. The text buttons at the top of the chat bubble and the promo video haven't been changed yet. Shall I do those too?
+
+### Code & releases
+
+**OrdCat (public repo)**
+
+| Time | Commit | Description |
+|---|---|---|
+| 14:20 | `976b15c` | Add official logo files (brand/) [skip ci] |
+| 14:34 | `d7bbdcd` | v0.2.38: new logo (app icon, menu bar, bubble title, default avatar) |
+| 14:50 | `fd46e3a` | v0.2.39: smaller menu bar eyes that blink in sync; bubble title back to the OrdCat text |
+| 15:04 | `aa355c2` | v0.2.40: smaller eyes in the app icon |
+| 17:01 | `37fc8fd` | v0.2.42: "Forever" option for memory retention |
+
+
+---
+
+## 2026-11-23 (Mon)
+
+> 11 messages (Lang 3) · public repo commits 4
+
+### Conversation
+
+#### 13:43 🧑 Lang
+
+Screenshot 1: also add a hint after content is selected
+Screenshot 2: the cat's bubble is too cramped; give its width and layout a proper redesign
+Screenshot 3: the highlight ring on screen isn't accurate. This is an important feature and needs careful work, so that from now on when the cat finds the key point, it can mark that spot right away
+[…]
+
+📎 `image-ef590fe1669c.webp` (screenshot not published)
+
+📎 `image-91d633db3f3b.webp` (screenshot not published)
+
+📎 `image-e370391c10d7.webp` (screenshot not published)
+
+📎 `image-47ed5a31171c.webp` (screenshot not published)
+
+#### 13:45 🐈‍⬛ Hark
+
+Got it, starting on all four. I found the cause for screenshot 3: the rings landed on Chrome's bookmarks bar (those yellow boxes around UniSat and Names). I'll keep the rings inside the page content only, down to the exact line, so the moment the cat mentions a point it circles it, and the ring numbers match the key points in the answer. […]
+
+#### 14:50 🐈‍⬛ Hark
+
+v0.2.46 is out. There were two reasons the highlight rings didn't show: first, when you only selected text, the cat didn't know where it was on screen; […]Both are fixed: now if you select something and click "Take a look", it first circles the part you selected, and if you ask it to "circle the key points", it circles the matching lines. […]I can't test on a Mac myself, so please try it after updating.
+
+#### 18:25 🐈‍⬛ Hark
+
+The button now says "🗂 Chat history" (Chinese: 对话记录), and an empty list shows "No chat history yet". […]
+
+#### 18:32 🐈‍⬛ Hark
+
+v0.2.48 is out, and the button at the top of the bubble now says "🗂 Chat history". You'll see it once the cat updates itself.
+
+#### 22:40 🧑 Lang
+
+Sure. And this input box needs a ➕ button that expands to upload files, images and so on
+
+#### 22:44 🐈‍⬛ Hark
+
+[…]The ➕ on the left of the input box sends images, PDFs, text or code files, and also images from the clipboard. […]
+
+#### 23:37 🐈‍⬛ Hark
+
+[…]Now, before drawing a ring, it first runs on-device text recognition on that spot; if the text doesn't match, it doesn't draw the ring, and the ring only wraps the text itself. […]
+
+#### 23:55 🐈‍⬛ Hark
+
+v0.2.58 is out; you can update from the menu. While the answer is still being written you may see a temporary ring flash briefly; once it's done, it's replaced with the checked position, and any that don't match are removed. […]
+
+#### 23:56 🧑 Lang
+
+I also need a "listening to [what]" feature: whatever my computer is playing. It should only show, under the sharing line, while something is playing, and stay hidden when nothing is
+[…]
+
+📎 `image-045c363f7f7c.webp` (screenshot not published)
+
+#### 23:57 🐈‍⬛ Hark
+
+[…]When an app on your computer is making sound, a line "🔊 Listening to 'WeChat'" appears under the sharing line, and it hides when there's no sound. Once you turn it on, the cat turns the audio into text on your Mac and keeps only the last 10 minutes in memory, nothing saved, so you can ask "what was just said?". Does that work for you? For privacy I'd keep it off by default. Or should it be included automatically whenever there's sound?
+
+### Code & releases
+
+**OrdCat (public repo)**
+
+| Time | Commit | Description |
+|---|---|---|
+| 13:23 | `b68152f` | v0.2.44: chat bubble header buttons become amber OCButton chips |
+| 18:28 | `63386ca` | Bubble: 之前的话题 (Earlier topics) renamed to 对话记录 (Chat history) |
+| 22:23 | `6585db9` | remove duplicated brand/brand [skip ci] |
+| 23:50 | `61ca77e` | v0.2.58: check the text position before circling key points; no ring if it doesn't match |
+
+
+---
+
+## 2026-11-24 (Tue)
+
+> 1 message (Lang 0) · public repo commits 0
+
+### Conversation
+
+#### 11:19 🐈‍⬛ Hark
+
+v0.2.59 is out. When an app on your computer is making sound, "🔊 Listening to 'WeChat'" appears under the sharing line; click it once to include it, and click again to change the language it listens for. It can only hear audio from after you turn it on, and needs macOS 14.2 or later. […]Could you play a WeChat voice message and try asking the cat "what was just said?"
 
 
 ---
 
 ## 2026-11-30 (Mon)
 
-> 1 message (Lang 1) · public repo commits 0
+> 7 messages (Lang 3) · public repo commits 0
 
 ### Conversation
 
@@ -776,15 +1471,43 @@ Use a progressive blur effect
 Spring animations
 Use spring animations that follow your finger
 
+#### 12:45 🐈‍⬛ Hark
+
+OK, let's park the model for now. I'm building one design system for the whole app locally (spacing, type sizes, hit areas, blur, spring motion) and then applying it window by window. […]It'll take a while.
+
+#### 13:46 🧑 Lang
+
+Push the update straight to the public version
+
+#### 13:47 🐈‍⬛ Hark
+
+Pushed to the public version. It's building and publishing now; I'll tell you the version number when it's out.
+
+#### 13:51 🐈‍⬛ Hark
+
+Public version v0.2.67 is out; it's this UI upgrade. Try "Check for updates" in the app, and if it isn't offered to you, download it directly below.
+
+#### 13:51 🐈‍⬛ Hark · links card
+
+https://github.com/langideas/OrdCat/releases/tag/v0.2.67
+
+#### 23:59 🧑 Lang
+
+[…]
+Publish a separate Lite version to the public OrdCat repo, with only the parts related to this version, including the code and the chat/interaction records
 
 
 ---
 
 ## 2026-12-01 (Tue)
 
-> 1 message (Lang 0) · public repo commits 1
+> 2 messages (Lang 0) · public repo commits 1
 
 ### Conversation
+
+#### 00:24 🐈‍⬛ Hark
+
+The Lite version v0.2.68 is published to the public repo. It keeps only the cat, chat, on-device memory and your own model API, and it's been checked clean of internal information; […]Should the website switch to the Lite version too?
 
 #### 00:24 🐈‍⬛ Hark · Link card
 
@@ -797,5 +1520,4 @@ https://github.com/langideas/OrdCat/releases/tag/v0.2.68
 | Time | Commit | Description |
 |---|---|---|
 | 00:15 | `7e6fa3c` | OrdCat Lite: bring-your-own-model only |
-
 
