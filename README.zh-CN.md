@@ -39,10 +39,10 @@
 ## 怎么看记录
 
 1. 从 [record/zh/README.md](record/zh/README.md)（或 [English](record/en/README.md)）开始：每天一行。
-2. 点开某一天：消息按时间排列（北京时间 UTC+8），🧑 Lang 和 🐈‍⬛ Hark，Lang 发的截图显示在消息里，后面是当天的代码提交。
+2. 点开某一天：消息按时间排列，🧑 Lang 和 🐈‍⬛ Hark，Lang 发的截图显示在消息里，后面是当天的代码提交。
 3. 想一次看完：[record/zh/VibeCoding.md](record/zh/VibeCoding.md) 把所有天合在一个文件里。
 
-英文版是中文原文的机器翻译（固定标签和产品名人工处理，代码和命令不变）。邮箱、真实姓名、本机路径和密钥都换成了 `[email]`、`[redacted]` 这样的占位符。
+英文版是中文原文对话的英文翻译（代码和命令不变）。邮箱、真实姓名、本机路径和密钥都换成了 `[email]`、`[redacted]` 这样的占位符。
 
 ## 完整版
 
