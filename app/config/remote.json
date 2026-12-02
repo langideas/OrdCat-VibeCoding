@@ -1,0 +1,7 @@
+{
+  "systemPrompt": "",
+  "announcement": {
+    "id": "2026-12-01-lite",
+    "text": "🐾 OrdCat Lite：只用你自己的模型 API（设置 → 模型 填地址、Key 和模型名，本地 Ollama 不用 Key）。聊天记录和记忆都在这台 Mac 上。"
+  }
+}
