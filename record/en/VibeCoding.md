@@ -1,11 +1,11 @@
 # OrdCat 🐈‍⬛ VibeCoding record (English)
 
-How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conversation, the screenshots and the public repo commits. The record runs from 2026-09-12 to 2026-12-01.
+How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conversation, the screenshots and the public repo commits. The record runs from 2026-11-13 to 2026-12-01.
 
-- Days with activity: 16
+- Days with activity: 7
 - Messages: 142 (Lang 54, Hark 88)
 - Screenshots and videos: 9, shown inside the messages they belong to (files live in [`../zh/assets`](../zh/assets))
-- Public repo commits: 84
+- Public repo commits: 17
 
 > This is the public record: it keeps the general OrdCat build and the Lite version (bring your own model API) only. Development of the full commercial version is kept private. Private details (emails, real names, local paths, keys) are replaced with placeholders such as `[email]` and `[redacted]`.
 > English translation of the original Chinese conversation in [`../zh`](../zh/README.md). Code, commands and file names are unchanged.
@@ -14,15 +14,6 @@ How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conver
 
 | Date | Messages | Commits | First request of the day |
 |---|---|---|---|
-| [2026-09-12](timeline/2026-09-12.md) | 0 | 6 |  |
-| [2026-09-13](timeline/2026-09-13.md) | 0 | 1 |  |
-| [2026-09-20](timeline/2026-09-20.md) | 0 | 22 |  |
-| [2026-09-22](timeline/2026-09-22.md) | 0 | 14 |  |
-| [2026-09-27](timeline/2026-09-27.md) | 0 | 2 |  |
-| [2026-09-30](timeline/2026-09-30.md) | 0 | 6 |  |
-| [2026-10-01](timeline/2026-10-01.md) | 0 | 2 |  |
-| [2026-10-02](timeline/2026-10-02.md) | 0 | 4 |  |
-| [2026-10-12](timeline/2026-10-12.md) | 0 | 10 |  |
 | [2026-11-13](timeline/2026-11-13.md) | 55 | 14 | Using this video and what I just gave you as a… |
 | [2026-11-15](timeline/2026-11-15.md) | 7 | 2 | New feature: in the full chat list window of… |
 | [2026-11-16](timeline/2026-11-16.md) | 42 | 0 | What does this popup that appears on every… |
@@ -36,208 +27,6 @@ How Lang and the AI agent Hark built OrdCat from scratch, day by day: the conver
 - [`../../app`](../../app): OrdCat Lite macOS source (Swift / AppKit)
 - [`VibeCoding.md`](VibeCoding.md): every day in one file
 - 中文原文: [`../zh`](../zh/README.md)
-
----
-
-## 2026-09-12 (Sat)
-
-> 0 messages (Lang 0) · public repo commits 6
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 13:25 | `3899f60` | feat: rebuild OrdinConn financial agent foundation |
-| 19:44 | `3b30617` | feat: finalize dashboard readability and interactions |
-| 19:47 | `da537a5` | docs: define core intelligence architecture |
-| 20:03 | `f1b90f5` | feat: build core intelligence collection pipeline |
-| 20:06 | `c71ce1a` | fix: fail closed on feed schema drift |
-| 20:38 | `aa356e6` | docs: define continuous intelligence phase two |
-
-
-
----
-
-## 2026-09-13 (Sun)
-
-> 0 messages (Lang 0) · public repo commits 1
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 10:47 | `71b5023` | feat: add continuous intelligence history and derivatives |
-
-
-
----
-
-## 2026-09-20 (Sun)
-
-> 0 messages (Lang 0) · public repo commits 22
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 17:47 | `9a1a62d` | docs: define mobile intelligence contracts |
-| 17:59 | `3a32b4d` | feat: add observe-only mobile runtime |
-| 18:15 | `1d51c93` | feat: integrate mobile intelligence workspace |
-| 18:46 | `c4f2d66` | feat: validate Android mobile runtime |
-| 19:13 | `6e108ee` | docs: design public development system |
-| 19:19 | `1a5f69f` | docs: establish open development log system |
-| 19:23 | `2107f0b` | chore: add fail-closed public log sanitizer |
-| 19:28 | `fe858e9` | chore: automate public development log sync |
-| 19:33 | `fce2ffa` | docs: add manual X stage content queue |
-| 19:40 | `ba5ce7e` | fix: pin Python for scheduled public sync |
-| 20:05 | `5e561ba` | chore: add public repository security and sync gates |
-| 20:07 | `27df67a` | fix: redact generic home paths from public history |
-| 20:09 | `13fb0ee` | docs: align records with sanitized public history |
-| 20:24 | `e979ed6` | fix: harden scheduled public sync |
-| 21:04 | `8d06827` | fix(automation): make GitHub public sync persistent on macOS |
-| 21:05 | `0cc5fe6` | docs(devlog): sync public development log 2026-09-20 21:05 |
-| 21:39 | `7c323b7` | fix(mobile): unblock real Android M1.5 capture |
-| 22:08 | `f8705c5` | fix(mobile): close M1.5 review gaps |
-| 22:08 | `78dc1ef` | docs(mobile): finalize corrected M1.5 evidence |
-| 22:41 | `41f3647` | docs: add bilingual build-in-public documentation |
-| 23:07 | `990b45a` | docs(devlog): sync public development log 2026-09-20 23:07 |
-| 23:10 | `bc3ce01` | Merge pull request #5 from Btkkgo/issue/1-mobile-m1-5 |
-
-
-
----
-
-## 2026-09-22 (Tue)
-
-> 0 messages (Lang 0) · public repo commits 14
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 12:57 | `cf8cf54` | test(runtime): stabilize parallel mobile process fixtures |
-| 12:59 | `52e73ca` | Merge pull request #6 from Btkkgo/issue/4-parallel-runtime-fixtures |
-| 13:02 | `883a394` | docs: close Issue 4 bilingual reliability records |
-| 13:53 | `b828909` | feat(mobile): add bounded M2 action policy Refs #7 |
-| 14:02 | `43c9cbb` | feat(mobile): execute guarded emulator navigation Refs #7 |
-| 14:11 | `38a0856` | feat(mobile): persist sanitized action receipts Refs #7 |
-| 14:21 | `878321b` | feat(mobile): add manual verified-navigation controls Refs #7 |
-| 15:30 | `c664f13` | test(mobile): harden and verify M2 navigation Refs #7 |
-| 15:46 | `afd198f` | fix(mobile): persist pending receipts before input Refs #7 |
-| 15:46 | `cc1d0c9` | docs(mobile): clarify pending M2 receipt recovery Refs #7 |
-| 15:48 | `5a19c25` | Merge pull request #8 from Btkkgo/issue/7-mobile-m2-verified-navigation |
-| 20:37 | `5056389` | security: gate public merge identity Refs #7 |
-| 20:39 | `5bdf6b3` | Merge branch 'issue/7-m2-privacy-merge-safety' |
-| 20:56 | `955d093` | docs: prepare M2 operator experience acceptance Refs #10 |
-
-
-
----
-
-## 2026-09-27 (Sun)
-
-> 0 messages (Lang 0) · public repo commits 2
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 22:15 | `03a9b81` | feat: integrate bounded M3 planner execution |
-| 22:20 | `ce4c26b` | security: retain identity gates for M3 delivery |
-
-
-
----
-
-## 2026-09-30 (Wed)
-
-> 0 messages (Lang 0) · public repo commits 6
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 11:34 | `4e0e45d` | docs(devlog): sync public development log 2026-09-30 11:34 |
-| 11:38 | `52f8123` | ui: unify OrdinConn desktop visual system |
-| 13:34 | `3dfd3ed` | docs(devlog): sync public development log 2026-09-30 13:34 |
-| 17:36 | `d65f97e` | docs(devlog): sync public development log 2026-09-30 17:36 |
-| 19:37 | `c51d0ac` | docs(devlog): sync public development log 2026-09-30 19:37 |
-| 23:38 | `0329576` | docs(devlog): sync public development log 2026-09-30 23:38 |
-
-
-
----
-
-## 2026-10-01 (Thu)
-
-> 0 messages (Lang 0) · public repo commits 2
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 00:21 | `169f022` | fix(model): harden transient provider retries and local acceptance Refs #12 |
-| 00:21 | `d3e6c14` | docs: make personal macOS deployment permanently local-only Refs #12 |
-
-
-
----
-
-## 2026-10-02 (Fri)
-
-> 0 messages (Lang 0) · public repo commits 4
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 13:22 | `0eff77e` | feat: add manual mobile data acquisition Refs #14 |
-| 20:30 | `ff33c7d` | test: document stale bundle startup incompatibility Refs #15 |
-| 21:23 | `5dae0cf` | fix: prevent overlapping manual mobile requests (Refs #14) |
-| 22:54 | `455a116` | fix: validate real mobile acquisition and anonymous Settings targets (Refs #14) |
-
-
-
----
-
-## 2026-10-12 (Mon)
-
-> 0 messages (Lang 0) · public repo commits 10
-
-### Code & releases
-
-**OrdCat (public repo)**
-
-| Time | Commit | Description |
-|---|---|---|
-| 12:23 | `c168c3e` | feat: implement OrdiBot desktop companion and hosted workspace Refs #17 |
-| 12:26 | `266f2f6` | merge: preserve main privacy gates and desktop history Refs #17 |
-| 12:47 | `b973c6e` | feat: add edge companion and metadata reminders Refs #17 |
-| 12:58 | `598d159` | fix: exclude companion process from metadata reminders |
-| 13:05 | `5b28e7f` | fix: keep interrupted chat turns out of completed history |
-| 13:09 | `68a4f86` | fix: isolate native Windows cache after repository rename |
-| 13:56 | `60f23d1` | feat: refine edge head and context entry (Refs #17) |
-| 15:56 | `ca1e542` | docs: verify current Mac screenshot attachment (Refs #17) |
-| 18:23 | `f5cb3fe` | feat: add typography, languages and themes (Refs #20) |
-| 19:17 | `061d217` | docs: correct native screenshot file extensions (Refs #20) |
-
-
 
 ---
 
@@ -302,7 +91,7 @@ Yes! I'll write the Mac version in native Swift (that's the only way to keep mem
 
 #### 14:00 🧑 Lang
 
-No need to create a new one. I've just renamed the OrdiBot project in my GitHub repo to OrdCat. Delete everything in it and replace it with OrdCat
+No need to create a new one. I've just renamed an old project in my GitHub account to OrdCat. Delete everything in it and replace it with OrdCat
 
 #### 14:01 🐈‍⬛ Hark
 
@@ -499,7 +288,7 @@ Yes, just update from Settings: right-click the cat → Settings → About → c
 
 | Time | Commit | Description |
 |---|---|---|
-| 14:04 | `6625e6a` | OrdCat v0.1: macOS edge-peek cat companion (replaces OrdiBot) |
+| 14:04 | `6625e6a` | OrdCat v0.1: macOS edge-peek cat companion |
 | 14:04 | `ce7bce5` | ci: use macos-latest runner |
 | 14:22 | `5fda1af` | Add Groq preset; low reasoning effort for gpt-oss |
 | 14:41 | `83fb9d0` | v0.2: hover lean-out, right-click settings, paste fix, chat window with history & attachments, voice chat + hotkey, selection detection |

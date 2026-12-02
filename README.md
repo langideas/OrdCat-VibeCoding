@@ -22,16 +22,15 @@ This repo records how it was made. Lang (the author) built OrdCat by talking to 
 - **The loop:** Lang tests on a real Mac → sends a screenshot and one line (like "the highlight ring is sometimes in the wrong place") → Hark finds the cause, fixes it and pushes; GitHub Actions builds and publishes a release → the cat updates itself inside the app. Dozens of versions shipped this way, often several in one evening.
 - **What got built:** the peeking cat whose eyes follow the mouse, the chat bubble and a full chat window (history, categories, projects), page sharing and desktop perception via the macOS Accessibility API and OCR, on-device memory, on-screen circling for "Where is it", in-app auto-update, a rewritten Settings window, dark/light mode and Chinese/English, the logo and the website.
 - **Lite (2026-12-01):** the public app became **OrdCat Lite**: it uses only your own model API (any OpenAI-compatible endpoint, or local Ollama / LM Studio), with no account and no server connection. That's the code in [`app/`](app).
-- The September and October commits are earlier groundwork in the same repo, before the conversation record starts.
 
 ## Numbers (public record)
 
 | | |
 |---|---|
-| Time span | 2026-09-12 → 2026-12-01 (81 days), conversation from 2026-11-13 |
-| Days with entries in the record | 16 |
+| Time span | 2026-11-13 → 2026-12-01 (19 days) |
+| Days with entries in the record | 7 |
 | Messages | 142 (Lang 54, Hark 88) |
-| Public repo commits | 84 |
+| Public repo commits | 17 |
 | Screenshots and videos in the record | 9 screenshots + 2 demo videos |
 
 The code was written by the AI agent; the decisions, testing and taste came from Lang.
