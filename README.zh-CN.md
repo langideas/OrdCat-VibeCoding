@@ -4,6 +4,8 @@
 
 官网：**[ordcat.de](https://ordcat.de)** · English: [README.md](README.md)
 
+▶️ **演示：**[看 OrdCat Lite 演示视频](video/OrdCat_Lite_demo_zh.mp4)
+
 这个仓库记录了它是怎么做出来的。Lang（作者）和 AI 助手 Hark 对话来做 OrdCat：Lang 说小猫该做什么、截图告诉它哪里不对，Hark 写代码、编译发布、解释每一步。这段对话里可以公开的部分都按天放在这里，有中文原文和英文版。
 
 ## 里面有什么
@@ -13,7 +15,7 @@
 | [`app/`](app) | **OrdCat Lite** 源代码：macOS App，只用你自己的模型 API。编译说明：[app/README.md](app/README.md) |
 | [`record/zh/`](record/zh/README.md) | 公开的沟通记录（中文原文），每天一个文件 |
 | [`record/en/`](record/en/README.md) | 同一份记录的英文版 |
-| [`video/`](video) | 对话里做的早期演示视频 |
+| [`video/`](video) | 对话里做的早期演示视频，以及 OrdCat Lite 演示 |
 | [`brand/`](brand) | OrdCat 的 logo（小猫的琥珀色眼睛） |
 
 ## 怎么做出来的

@@ -4,6 +4,8 @@
 
 Website: **[ordcat.de](https://ordcat.de)** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
+▶️ **Demo:** [Watch the OrdCat Lite demo](video/OrdCat_Lite_demo_en.mp4)
+
 This repo records how it was made. Lang (the author) built OrdCat by talking to an AI agent, Hark: Lang said what the cat should do and sent screenshots of what was wrong, and Hark wrote the code, built and released it, and explained every step. The parts of that conversation that can be made public are here, day by day, in the original Chinese and in English.
 
 ## What's inside
@@ -13,7 +15,7 @@ This repo records how it was made. Lang (the author) built OrdCat by talking to 
 | [`app/`](app) | **OrdCat Lite** source code: the macOS app, using only your own model API. Build notes: [app/README.md](app/README.md) |
 | [`record/zh/`](record/zh/README.md) | The public conversation record (original Chinese), one file per day |
 | [`record/en/`](record/en/README.md) | The same record in English |
-| [`video/`](video) | Early demo videos made during the conversation |
+| [`video/`](video) | Early demo videos made during the conversation, plus the OrdCat Lite demo |
 | [`brand/`](brand) | The OrdCat logo (the cat's amber eyes) |
 
 ## How it was built
